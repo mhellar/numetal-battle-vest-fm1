@@ -200,7 +200,7 @@ typedef struct {
     int32_t boost, boost_cur, rate_last;
     int32_t last_s, sl_tail;
     uint8_t sl_fade;
-    /* TOUGH GUY VEST EDITION: the keys */
+    /* BATTLE VEST EDITION: the keys */
     volatile uint32_t go_n, go_k;
     volatile int32_t scr_k;
     uint32_t go_seen;

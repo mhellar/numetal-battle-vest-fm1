@@ -1,6 +1,6 @@
 # Licensing
 
-NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION is free software under the GNU General Public License, version 3 only
+NU//METAL SKRATCHMASTER: BATTLE VEST EDITION is free software under the GNU General Public License, version 3 only
 (`GPL-3.0-only`, full text in `LICENSE`). You may use, study, change and share it. If you give someone a firmware built
 from it, give them its complete source under the same licence too.
 

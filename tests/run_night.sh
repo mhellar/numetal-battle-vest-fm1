@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
-# NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION on this computer, every case at once: tests/run_night.sh [case ...] (tests/night.py) -> build/host/night/
+# NU//METAL SKRATCHMASTER: BATTLE VEST EDITION on this computer, every case at once: tests/run_night.sh [case ...] (tests/night.py) -> build/host/night/
 # Built with the address and overflow checks on; needs python3 with numpy.
 cd "$(dirname "$0")/.." || exit 1
 O=build/host/night

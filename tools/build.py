@@ -47,7 +47,7 @@ SDK_SHA256 = {
     "cfg/eq_cfg_hw.bin": "41167491bffed4651750719c973d2758adeb9021a5670d02d6a53c85ed80ea7d",
 }
 
-PRODUCT = "FM-1_995"                # NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION (99N: Dinghy's development family; 990..994 are taken)
+PRODUCT = "FM-1_995"                # NU//METAL SKRATCHMASTER: BATTLE VEST EDITION (99N: Dinghy's development family; 990..994 are taken)
 PD_SRC = ("pd_core", "pd_looper", "pd_deck")
 VERSION = None                      # APP_VER for release builds
 
@@ -283,7 +283,7 @@ def main():
         if not m:
             raise SystemExit(f"--release {a.release}: use X.Y, X.Y.Z or X.Y-suffix, one digit each")
         VERSION = m[1] + "." + m[2] + (m[3] or "")
-        name = f"numetal-tough-guy-vest-{a.release}.fwsc"
+        name = f"numetal-battle-vest-{a.release}.fwsc"
     fm1pkg_make.SDK = a.sdk
     for rel, sha in SDK_SHA256.items():          # fail early without the SDK
         if hashlib.sha256(fm1pkg_make.sdk_file(rel)).hexdigest() != sha:

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION: SKRATCHMASTER distilled to one real record. For the M-VAVE FM-1, on Dinghy.
+/* NU//METAL SKRATCHMASTER: BATTLE VEST EDITION: SKRATCHMASTER distilled to one real record. For the M-VAVE FM-1, on Dinghy.
  * What the computer plays over USB rolls onto a tape all the time (44.1 kHz, 4-bit ADPCM, 13 s); GRAB makes the last
  * bars of it the loop, and the loop is the record: cut on the keys, scratched, frozen, spun back, always back on the
  * beat. The tape and the deck are NIGHTSHADE's (Pendel's pd_looper and pd_deck, src/pd/); the knobs' effects, the
@@ -49,7 +49,7 @@
  *              Notes 48..74 = the keys, 80..95 = PUNCH. CC 118 = GRAB, CC 119 = asks the load; CC 20 21 22 out: the deck, for visuals.
  *
  * Built on Dinghy / Felucca / SLOOP and Pendel, Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hugelton Instruments. */
-#define APP_NAME "TOUGH GUY VEST"
+#define APP_NAME "BATTLE VEST"
 #include "platform.c"
 #include "pd/pd_dsp.h"
 #include "pd/pd_looper.h"
@@ -562,7 +562,7 @@ static char *put_s(char *d, int32_t v) { *d++ = v < 0 ? '-' : '+'; return put_u(
 static void draw_top(const char *now, uint16_t c)
 {
     cv_begin(240, 20, C_BLACK);
-    cv_text(4, 2, &FONT_S, "TOUGH GUY VEST", C_ACC);
+    cv_text(4, 2, &FONT_S, "BATTLE VEST", C_ACC);
     cv_text(236 - text_w(&FONT_S, now), 2, &FONT_S, now, c);
     cv_rect(0, 19, 240, 1, C_DEEP);
     cv_blit(0, 0);
@@ -800,7 +800,7 @@ static void app_main(void)
     lcd_fill(0, 0, 240, 240, C_BLACK);
     draw_text_box(0, 40, 240, &FONT_L, "NU//METAL", C_ACC, 1);
     draw_text_box(0, 74, 240, &FONT_L, "SKRATCHMASTER", C_TOX, 1);
-    draw_text_box(0, 108, 240, &FONT_L, "TOUGH GUY VEST", C_YEL, 1);
+    draw_text_box(0, 108, 240, &FONT_L, "BATTLE VEST", C_YEL, 1);
     draw_text_box(0, 138, 240, &FONT_S, "EDITION", C_YEL, 1);
     draw_text_box(0, 162, 240, &FONT_S, "grab it. scratch it. wreck it.", C_GRY, 1);
     draw_text_box(0, 186, 240, &FONT_S, "HELLAR STUDIOS + CLAUDE", C_TXT, 1);

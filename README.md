@@ -1,9 +1,9 @@
-# NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION
+# NU//METAL SKRATCHMASTER: BATTLE VEST EDITION
 
 **Grab it. Scratch it. Wreck it.** A sampler and scratch deck firmware for the M-VAVE FM-1. Play anything on your
 computer, press PLAY, and the last bars of it are a record under your hand.
 
-### [Install it from your browser](https://mhellar.github.io/numetal-tough-guy-vest-fm1/) (Chrome or Edge)
+### [Install it from your browser](https://mhellar.github.io/numetal-battle-vest-fm1/) (Chrome or Edge)
 
 ![The FM-1 with the Biohazard jog wheel](docs/img/hero.jpg)
 
@@ -12,7 +12,7 @@ computer, press PLAY, and the last bars of it are a record under your hand.
 | ![boot screen](docs/img/boot.png) | ![a two bar loop on the deck](docs/img/loop.png) | ![the 16 punch effects](docs/img/punch.png) |
 
 This is the sampler fork of [SKRATCHMASTER PRO](https://github.com/mhellar/numetal-skratchmaster-pro-fm1), and it does
-not replace it. PRO has the robot voice, the endless records and the practice beat. Tough Guy Vest has none of those:
+not replace it. PRO has the robot voice, the endless records and the practice beat. Battle Vest has none of those:
 its record is whatever you feed it. The FM-1 holds one firmware at a time, and you can go back to PRO from its own page.
 
 # Manual
@@ -25,7 +25,7 @@ its record is whatever you feed it. The FM-1 holds one firmware at a time, and y
 
 1. Charge the FM-1, plug it in with a USB **data** cable and switch it on.
 2. Close anything else that may be using it: your DAW, the FM-1 editor, a screen mirror.
-3. Open the [installer](https://mhellar.github.io/numetal-tough-guy-vest-fm1/) in Chrome or Edge on a computer, press **INSTALL** and allow MIDI.
+3. Open the [installer](https://mhellar.github.io/numetal-battle-vest-fm1/) in Chrome or Edge on a computer, press **INSTALL** and allow MIDI.
 4. Leave the cable alone until the FM-1 restarts on its own.
 
 It replaces the firmware that is on the FM-1 now. **If an install gets cut off**, hold **OCT-** while switching the
@@ -187,7 +187,7 @@ Clock comes in over USB or the TRS jack and sets the tempo; Start sets the bar. 
 | It will not start | Hold **OCT-** while switching on, then install again. |
 | You want PRO back | Install it from [its page](https://mhellar.github.io/numetal-skratchmaster-pro-fm1/). |
 
-Found a bug? [Open an issue](https://github.com/mhellar/numetal-tough-guy-vest-fm1/issues).
+Found a bug? [Open an issue](https://github.com/mhellar/numetal-battle-vest-fm1/issues).
 
 ## Build it
 
@@ -201,8 +201,8 @@ git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
     https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git ~/fw-AC79_AIoT_SDK
 
 tests/run_night.sh                          # the checks, on your computer
-./build.sh --release 1.0                    # -> build/numetal-tough-guy-vest-1.0.fwsc
-python3 tools/fm1_install.py build/numetal-tough-guy-vest-1.0.fwsc
+./build.sh --release 1.0.1                  # -> build/numetal-battle-vest-1.0.1.fwsc
+python3 tools/fm1_install.py build/numetal-battle-vest-1.0.1.fwsc
 ```
 
 The app is [firmware/src/dinghy.c](firmware/src/dinghy.c), the effects are [punch.h](firmware/src/punch.h), the tape and

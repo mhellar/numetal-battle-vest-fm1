@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION</title>
+<title>NU//METAL SKRATCHMASTER: BATTLE VEST EDITION</title>
 <meta name="description" content="Grab it. Scratch it. Wreck it. A sampler and scratch deck firmware for the M-VAVE FM-1, installed from your browser.">
-<meta property="og:title" content="NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION">
+<meta property="og:title" content="NU//METAL SKRATCHMASTER: BATTLE VEST EDITION">
 <meta property="og:description" content="Grab it. Scratch it. Wreck it. A sampler and scratch deck firmware for the M-VAVE FM-1.">
-<meta property="og:image" content="https://mhellar.github.io/numetal-tough-guy-vest-fm1/img/hero.jpg">
+<meta property="og:image" content="https://mhellar.github.io/numetal-battle-vest-fm1/img/hero.jpg">
 <link rel="icon" type="image/webp" href="img/wheel.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,10 +72,10 @@
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1><span class="a">NU//METAL</span><span class="b">Skratchmaster</span><span class="c">Tough Guy Vest</span><span class="d">Edition</span></h1>
+    <h1><span class="a">NU//METAL</span><span class="b">Skratchmaster</span><span class="c">Battle Vest</span><span class="d">Edition</span></h1>
     <p class="lead">Grab it. Scratch it. Wreck it. Play anything on your computer, press one button, and the last bars of it are a record under your hand. Free firmware for the M&#8209;VAVE FM&#8209;1.</p>
-    <a class="btn" href="#install">INSTALL <span id="ver">1.0</span></a>
-    <a class="alt" href="https://github.com/mhellar/numetal-tough-guy-vest-fm1#manual">Read the manual</a>
+    <a class="btn" href="#install">INSTALL <span id="ver">1.0.1</span></a>
+    <a class="alt" href="https://github.com/mhellar/numetal-battle-vest-fm1#manual">Read the manual</a>
   </div>
   <div class="platter" id="platter"><img id="wheel" src="img/wheel.webp" width="900" height="900" alt="An orange acrylic biohazard jog wheel with a purple hub. Drag it to spin it." draggable="false"></div>
 </div></header>
@@ -148,11 +148,11 @@
     <tr><th scope="row">Hold HOME</th><td>settings on the knobs</td></tr>
   </table></div>
   <p>Loops live in memory and are gone when you switch off.</p>
-  <p><a class="btn" href="https://github.com/mhellar/numetal-tough-guy-vest-fm1#manual">FULL MANUAL</a></p>
+  <p><a class="btn" href="https://github.com/mhellar/numetal-battle-vest-fm1#manual">FULL MANUAL</a></p>
 </div></section>
 
 <footer><div class="wrap">
-  By Mark Hellar / Hellar Studios, with Claude. GPL-3.0, <a href="https://github.com/mhellar/numetal-tough-guy-vest-fm1">source on GitHub</a>. Package identity FM-1_995.<br>
+  By Mark Hellar / Hellar Studios, with Claude. GPL-3.0, <a href="https://github.com/mhellar/numetal-battle-vest-fm1">source on GitHub</a>. Package identity FM-1_995.<br>
   Built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> (zvenson), <a href="https://github.com/hugelton/Felucca">Felucca</a> and <a href="https://github.com/hugelton/pendel">Pendel</a> (Leo Kuroshita, H&uuml;gelton Instruments) and <a href="https://github.com/isod89/sloop-fm1">SLOOP</a> (isod89).<br>
   M-VAVE and FM-1 belong to their owners; this is not made or endorsed by them.
 </div></footer>
@@ -161,7 +161,7 @@
 import { Updater } from "./fm1ota.js";
 import { readPackage } from "./fwsc.js";
 
-const FIRMWARE = "firmware/numetal-tough-guy-vest-1.0.fwsc";   // a new release: put it in docs/firmware/ and change this
+const FIRMWARE = "firmware/numetal-battle-vest-1.0.1.fwsc";   // a new release: put it in docs/firmware/ and change this
 const $ = (id) => document.getElementById(id);
 let pkg = null, busy = false;
 
@@ -242,7 +242,7 @@ async function install(resume = false) {
     if (!resumed) await up.install(pkg.image, pkg.product, step);
   } catch (e) {
     if (e.code === "reload") {                  // Chrome on Linux: the loader's input only shows on a new page
-      try { sessionStorage.setItem("tgv-resume", pkg.label); } catch (_) {}
+      try { sessionStorage.setItem("bv-resume", pkg.label); } catch (_) {}
       say("Reloading to reach the update loader…");
       setTimeout(() => location.reload(), 600);
       return;
@@ -275,7 +275,7 @@ try {
   $("pkg").textContent = `Could not load the firmware (${e.message}). Reload the page.`;
 }
 let back = null;
-try { back = sessionStorage.getItem("tgv-resume"); sessionStorage.removeItem("tgv-resume"); } catch (_) {}
+try { back = sessionStorage.getItem("bv-resume"); sessionStorage.removeItem("bv-resume"); } catch (_) {}
 if (back && pkg) install(true);
 </script>
 </body>

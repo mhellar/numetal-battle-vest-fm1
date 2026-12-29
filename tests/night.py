@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION's checks on the host build: is the GRAB what came in, is it on the grid, does it stay there, does
+"""NU//METAL SKRATCHMASTER: BATTLE VEST EDITION's checks on the host build: is the GRAB what came in, is it on the grid, does it stay there, does
 anything break. night.py OUTDIR [case ...]; the cases run at the same time."""
 import math, os, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor

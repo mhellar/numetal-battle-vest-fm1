@@ -8,7 +8,7 @@
 #include "pd_dsp.h"
 
 #ifndef PD_LOOPER_SECONDS
-#define PD_LOOPER_SECONDS 13   /* TOUGH GUY VEST EDITION: 13 s at 44.1 kHz, 295 KB: no PUNCH here, the tape has the pool */
+#define PD_LOOPER_SECONDS 13   /* BATTLE VEST EDITION: 13 s at 44.1 kHz, 295 KB: no PUNCH here, the tape has the pool */
 #endif
 #define PD_LOOPER_LOOP_MAX 10u /* seconds a loop may be: the deck's Q12 needle stays in 31 bits */
 #define PD_LOOPER_BLOCK 256    /* samples a block: each has its own ADPCM state and peak */

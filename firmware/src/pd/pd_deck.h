@@ -73,7 +73,7 @@ void pd_deck_hamster(void *deck, int on);                /* the fader's clicks r
 void pd_deck_slices(void *deck, const uint32_t *starts, unsigned n);
 void pd_deck_slice_hit(void *deck, int32_t steps);
 void pd_deck_ratchet(void *deck, unsigned div);
-/* TOUGH GUY VEST EDITION: the keys. slice_go plays slice k from its start to its end, then lets go (the loop is where the beat
+/* BATTLE VEST EDITION: the keys. slice_go plays slice k from its start to its end, then lets go (the loop is where the beat
  * is); scratch_at holds the technique with its stroke starting at slice k (-1: at the playhead, as pd_deck_scratch) */
 void pd_deck_slice_go(void *deck, unsigned k);
 void pd_deck_scratch_at(void *deck, int k, int on);
