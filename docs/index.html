@@ -64,8 +64,14 @@
   .scroll { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid #47306b; }
   th { font: 400 19px/1.35 var(--block); letter-spacing: .5px; white-space: nowrap; color: var(--yel); }
+  .usb { background: var(--deep); padding: clamp(44px, 7vw, 84px) 0; }
+  .usb h2 { margin-bottom: 14px; } .usb .intro { font-size: clamp(18px, 2vw, 21px); max-width: 36em; margin: 0 0 38px; }
+  .usb .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 56px; }
+  .usb h3 { font: 400 34px/1.1 var(--block); text-transform: uppercase; color: var(--yel); margin: 0 0 6px; }
+  .usb dl { margin: 0; } .usb dt { font-weight: 600; font-size: 20px; color: var(--acid); margin-top: 18px; } .usb dd { margin: 2px 0 0; }
+  .usb .spec { margin: 34px 0 0; padding-top: 18px; border-top: 2px solid var(--violet); }
   footer { padding: 40px 0 70px; color: var(--dim); font-size: 15px; }
-  @media (max-width: 820px) { .hero .wrap, .install .wrap, .two { grid-template-columns: 1fr; } .platter { width: min(78vw, 380px); } .row { grid-template-columns: 1fr; } .row img { max-width: 260px; } }
+  @media (max-width: 820px) { .hero .wrap, .install .wrap, .two, .usb .cols { grid-template-columns: 1fr; } .platter { width: min(78vw, 380px); } .row { grid-template-columns: 1fr; } .row img { max-width: 260px; } }
 </style>
 </head>
 <body>
@@ -73,7 +79,7 @@
 <header class="hero"><div class="wrap">
   <div>
     <h1><span class="a">NU//METAL</span><span class="b">Skratchmaster</span><span class="c">Battle Vest</span><span class="d">Edition</span></h1>
-    <p class="lead">Grab it. Scratch it. Wreck it. Play anything on your computer, press one button, and the last bars of it are a record under your hand. Free firmware for the M&#8209;VAVE FM&#8209;1.</p>
+    <p class="lead">Grab it. Scratch it. Wreck it. Play anything on your computer, press one button, and the last bars of it are a record under your hand. Audio and MIDI both run over the one USB cable. Free firmware for the M&#8209;VAVE FM&#8209;1.</p>
     <a class="btn" href="#install">INSTALL <span id="ver">1.0.1</span></a>
     <a class="alt" href="https://github.com/mhellar/numetal-battle-vest-fm1#manual">Read the manual</a>
   </div>
@@ -103,6 +109,30 @@
       <pre id="log"></pre>
     </details>
   </div>
+</div></section>
+
+<section class="usb" id="usb"><div class="wrap">
+  <h2>One cable.<br>Audio and MIDI, both ways.</h2>
+  <p class="intro">Plug the FM-1 into your computer and it's a sound card, a sampler, an effects box and a MIDI controller at once. No audio interface needed.</p>
+  <div class="cols">
+    <div>
+      <h3>USB audio</h3>
+      <dl>
+        <dt>Sample anything your computer plays</dt><dd>Pick the FM-1 as your audio output. Songs, videos, your DAW: if you can hear it, you can GRAB it.</dd>
+        <dt>Play your whole mix through the effects</dt><dd>The 16 punch effects and the scratch wheel work on the live sound too. You don't have to grab a loop first.</dd>
+        <dt>Record it straight back</dt><dd>The FM-1 is also an audio input. Record your scratches into your DAW, in stereo, over the same cable.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>MIDI</h3>
+      <dl>
+        <dt>Locks to your DAW or drum machine</dt><dd>Send clock over USB or the TRS jack. Grabs land on the bar, and loops, scratches and effects stay in time.</dd>
+        <dt>Sequence your scratches</dt><dd>Every slice, every punch effect and six of the techniques have their own notes, and GRAB has a CC. Write the whole routine in a piano roll.</dd>
+        <dt>Play your other gear and visuals</dt><dd>The keys send notes over USB. The hand, the fader and the platter's position go out as CCs, ready to drive visuals.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="spec">16-bit stereo USB audio: 44.1 kHz in, 44.1 or 48 kHz out. The loop itself is mono. MIDI in on USB and TRS, MIDI out on USB. <a href="https://github.com/mhellar/numetal-battle-vest-fm1#midi">All the notes and CCs are in the manual.</a></p>
 </div></section>
 
 <section class="body"><div class="wrap">
