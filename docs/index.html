@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION</title>
+<meta name="description" content="Grab it. Scratch it. Wreck it. A sampler and scratch deck firmware for the M-VAVE FM-1, installed from your browser.">
+<meta property="og:title" content="NU//METAL SKRATCHMASTER: TOUGH GUY VEST EDITION">
+<meta property="og:description" content="Grab it. Scratch it. Wreck it. A sampler and scratch deck firmware for the M-VAVE FM-1.">
+<meta property="og:image" content="https://mhellar.github.io/numetal-tough-guy-vest-fm1/img/hero.jpg">
+<link rel="icon" type="image/webp" href="img/wheel.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #120720; --plum: #1f0d38; --violet: #d854ff; --deep: #5b24a0; --acid: #96ff00; --yel: #ffd800; --org: #ff6a00;
+    --bone: #f1e9fb; --dim: #b3a1cb; --block: "Anton", Impact, sans-serif; --type: "Chakra Petch", "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  img { height: auto; }
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--bone); font: 18px/1.55 var(--type); overflow-x: hidden; }
+  a { color: var(--acid); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+  .hero { padding: clamp(28px, 5vw, 60px) 0; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; }
+  h1 { margin: 0; font: 400 clamp(46px, 7.4vw, 98px)/.98 var(--block); text-transform: uppercase; }
+  h1 span { display: block; }
+  h1 .a { color: var(--violet); font-size: .56em; } h1 .b { color: var(--acid); font-size: .74em; }
+  h1 .c { color: var(--yel); } h1 .d { color: var(--org); font-size: .42em; letter-spacing: .3em; margin-top: .2em; }
+  .lead { font-size: clamp(18px, 2vw, 21px); max-width: 32em; margin: 22px 0 26px; }
+  .btn { display: inline-block; font: 400 24px/1 var(--block); letter-spacing: 1px; background: var(--acid); color: #101800; padding: 16px 26px; text-decoration: none; }
+  .btn:hover { background: var(--yel); }
+  .alt { margin-left: 20px; }
+  .platter { position: relative; width: min(100%, 520px); aspect-ratio: 1; margin: 0 auto; touch-action: pan-y; cursor: grab; }
+  .platter:active { cursor: grabbing; }
+  .platter img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; will-change: transform; }
+  section h2 { font: 400 clamp(34px, 5vw, 56px)/1.05 var(--block); text-transform: uppercase; margin: 0 0 22px; }
+  .install { background: var(--org); color: #1c0a00; padding: clamp(40px, 6vw, 72px) 0; }
+  .install .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .install a { color: #1c0a00; }
+  ol.steps { margin: 0; padding-left: 1.3em; } ol.steps li { margin: 0 0 12px; padding-left: 6px; } ol.steps li::marker { font-family: var(--block); }
+  .box { background: var(--night); color: var(--bone); padding: 26px; }
+  .box a { color: var(--acid); }
+  .go { width: 100%; font: 400 38px/1 var(--block); letter-spacing: 2px; background: var(--acid); color: #101800; border: 0; padding: 20px 10px; cursor: pointer; }
+  .go:hover:not(:disabled) { background: var(--yel); } .go:disabled { background: #3a2a55; color: #9d8bb8; cursor: default; }
+  .pkg { font-size: 14px; color: var(--dim); margin: 12px 0 0; overflow-wrap: anywhere; }
+  .meter { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; margin: 20px 0 12px; height: 16px; }
+  .meter i { background: #33204f; } .meter i:nth-child(4n+1) { background: var(--deep); } .meter i.on { background: var(--yel); }
+  .status { min-height: 1.6em; } .status.err { color: #ff9a7a; } .status.ok { color: var(--acid); }
+  .nomidi { background: #1c0a00; color: #fff; padding: 12px 16px; margin: 0 0 18px; }
+  details { margin-top: 14px; font-size: 15px; } summary { cursor: pointer; color: var(--dim); }
+  pre { background: #000; color: var(--dim); font: 12px/1.45 ui-monospace, Consolas, monospace; max-height: 180px; overflow: auto; padding: 10px; white-space: pre-wrap; }
+  input[type=file] { max-width: 100%; font: 14px var(--type); color: var(--bone); }
+  .body { padding: clamp(44px, 7vw, 84px) 0; }
+  .body.alt2 { background: var(--plum); }
+  .row { display: grid; grid-template-columns: 260px 1fr; gap: 22px 44px; align-items: center; margin: 0 0 44px; }
+  .row:last-child { margin-bottom: 0; }
+  .row img { width: 100%; image-rendering: pixelated; display: block; background: #000; border: 10px solid #000; }
+  .row h3 { font: 400 32px/1.1 var(--block); margin: 0 0 8px; text-transform: uppercase; }
+  .row p { margin: 0; max-width: 38em; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .two > img { width: 100%; display: block; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid #47306b; }
+  th { font: 400 19px/1.35 var(--block); letter-spacing: .5px; white-space: nowrap; color: var(--yel); }
+  footer { padding: 40px 0 70px; color: var(--dim); font-size: 15px; }
+  @media (max-width: 820px) { .hero .wrap, .install .wrap, .two { grid-template-columns: 1fr; } .platter { width: min(78vw, 380px); } .row { grid-template-columns: 1fr; } .row img { max-width: 260px; } }
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1><span class="a">NU//METAL</span><span class="b">Skratchmaster</span><span class="c">Tough Guy Vest</span><span class="d">Edition</span></h1>
+    <p class="lead">Grab it. Scratch it. Wreck it. Play anything on your computer, press one button, and the last bars of it are a record under your hand. Free firmware for the M&#8209;VAVE FM&#8209;1.</p>
+    <a class="btn" href="#install">INSTALL <span id="ver">1.0</span></a>
+    <a class="alt" href="https://github.com/mhellar/numetal-tough-guy-vest-fm1#manual">Read the manual</a>
+  </div>
+  <div class="platter" id="platter"><img id="wheel" src="img/wheel.webp" width="900" height="900" alt="An orange acrylic biohazard jog wheel with a purple hub. Drag it to spin it." draggable="false"></div>
+</div></header>
+
+<section class="install" id="install"><div class="wrap">
+  <div>
+    <h2>Install</h2>
+    <div class="nomidi" id="nomidi" hidden>This browser has no Web MIDI. Open this page in Chrome or Edge on a computer.</div>
+    <ol class="steps">
+      <li>Charge the FM-1, plug it in with a USB <b>data</b> cable and switch it on.</li>
+      <li>Close your DAW, the FM-1 editor and anything else that may be using it.</li>
+      <li>Press INSTALL and allow MIDI when the browser asks.</li>
+      <li>Leave the cable alone until the FM-1 restarts on its own.</li>
+    </ol>
+    <p><b>Cut off halfway?</b> Hold OCT- while switching the FM-1 on, then press INSTALL again.</p>
+    <p>This replaces the firmware on your FM-1. It is a separate edition, not an update to SKRATCHMASTER PRO: <a href="https://mhellar.github.io/numetal-skratchmaster-pro-fm1/">PRO is still here</a> whenever you want it back. Installing is at your own risk.</p>
+  </div>
+  <div class="box">
+    <button class="go" id="go" disabled>INSTALL</button>
+    <p class="pkg" id="pkg">Loading the firmware&hellip;</p>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+    <div class="status" id="status" role="status"></div>
+    <details><summary>Install a file from your disk, see the log</summary>
+      <p><label>A .fwsc package: <input type="file" id="file" accept=".fwsc"></label></p>
+      <pre id="log"></pre>
+    </details>
+  </div>
+</div></section>
+
+<section class="body"><div class="wrap">
+  <h2>What it does</h2>
+  <div class="row"><img src="img/loop.png" width="480" height="480" alt="The FM-1 screen: a two bar loop beside a turntable">
+    <div><h3>Grab after you hear it</h3><p>The FM-1 is a sound card over USB, and it is always listening. Press PLAY and the last beat, bar or four bars become a loop, cut on the beat. Follow a MIDI clock, or let it find the tempo itself.</p></div></div>
+  <div class="row"><img src="img/technique.png" width="480" height="480" alt="The FM-1 screen: the ORBIT scratch drawn as a score">
+    <div><h3>Scratch the real thing</h3><p>The big knob is the platter. The keys hold 16 slices of your loop, and 17 techniques from BABY to CRAB play themselves while you hold one. Let go and the loop drops back in on the beat.</p></div></div>
+  <div class="row"><img src="img/punch.png" width="480" height="480" alt="The FM-1 screen: the grid of 16 punch effects">
+    <div><h3>Wreck it with 16 punch effects</h3><p>STUTTER, BUILD, STOP, CRUSH, SPACE and more, on for as long as the key is down, with the wheel on the depth. Latch them, stack them, or record your moves into the loop.</p></div></div>
+</div></section>
+
+<section class="body alt2"><div class="wrap two">
+  <div>
+    <h2>Your first scratch</h2>
+    <ol class="steps">
+      <li>Hold EDIT and press REC. The demo beat plays.</li>
+      <li>Press PLAY to grab the last two bars.</li>
+      <li>Hold EDIT and press REC again. The demo stops and your loop keeps going.</li>
+      <li>Turn SELECT. You are scratching.</li>
+      <li>Tap FX and hold keys 1 to 16 for the punch effects.</li>
+    </ol>
+    <p>Now pick the FM-1 as your computer's audio output (Windows calls it Speakers (Felucca)) and grab something of your own.</p>
+  </div>
+  <img src="img/hero.jpg" width="1400" height="1400" loading="lazy" alt="An FM-1 fitted with the orange biohazard jog wheel and matching knobs">
+</div></section>
+
+<section class="body"><div class="wrap">
+  <h2>Controls</h2>
+  <div class="scroll"><table>
+    <tr><th scope="row">PLAY</th><td>GRAB. PRESETS sets how much: 1 beat to 4 bars</td></tr>
+    <tr><th scope="row">SELECT</th><td>the jog</td></tr>
+    <tr><th scope="row">Keys 1 to 16</th><td>tap: play a slice. Hold: scratch it with the technique ALGORITHM picked</td></tr>
+    <tr><th scope="row">Keys 17 to 21</th><td>hold: FREEZE, REVERSE, HALF, CHOP, RISER</td></tr>
+    <tr><th scope="row">Keys 22 to 27</th><td>hold: CHIRP, TRANSFORM, FLARE, ORBIT, CRAB, SCRIBBLE</td></tr>
+    <tr><th scope="row">KNOB1 to 4</th><td>FILTER, ECHO, CRUSH, VERB</td></tr>
+    <tr><th scope="row">FX</th><td>tap or hold: PUNCH on keys 1 to 16</td></tr>
+    <tr><th scope="row">REC</th><td>record, close the loop, overdub</td></tr>
+    <tr><th scope="row">GLO</th><td>stop and start the loop. Hold 2 seconds: clear it</td></tr>
+    <tr><th scope="row">ARP, SEQ</th><td>BACKSPIN, BRAKE</td></tr>
+    <tr><th scope="row">ENV, LFO, SEL</th><td>CLOUD, CUT (hold), RATCHET (hold)</td></tr>
+    <tr><th scope="row">Hold EDIT</th><td>more jobs for every button, shown on the screen</td></tr>
+    <tr><th scope="row">Hold HOME</th><td>settings on the knobs</td></tr>
+  </table></div>
+  <p>Loops live in memory and are gone when you switch off.</p>
+  <p><a class="btn" href="https://github.com/mhellar/numetal-tough-guy-vest-fm1#manual">FULL MANUAL</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  By Mark Hellar / Hellar Studios, with Claude. GPL-3.0, <a href="https://github.com/mhellar/numetal-tough-guy-vest-fm1">source on GitHub</a>. Package identity FM-1_995.<br>
+  Built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> (zvenson), <a href="https://github.com/hugelton/Felucca">Felucca</a> and <a href="https://github.com/hugelton/pendel">Pendel</a> (Leo Kuroshita, H&uuml;gelton Instruments) and <a href="https://github.com/isod89/sloop-fm1">SLOOP</a> (isod89).<br>
+  M-VAVE and FM-1 belong to their owners; this is not made or endorsed by them.
+</div></footer>
+
+<script type="module">
+import { Updater } from "./fm1ota.js";
+import { readPackage } from "./fwsc.js";
+
+const FIRMWARE = "firmware/numetal-tough-guy-vest-1.0.fwsc";   // a new release: put it in docs/firmware/ and change this
+const $ = (id) => document.getElementById(id);
+let pkg = null, busy = false;
+
+/* the wheel: turns by itself, faster while it installs; drag it */
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REST = still ? 0 : 18;
+let ang = 0, vel = REST, target = REST, hold = null, last = performance.now();
+const at = (e) => { const r = $("platter").getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+$("platter").addEventListener("pointerdown", (e) => { hold = { a: at(e), t: performance.now() }; vel = 0; $("platter").setPointerCapture(e.pointerId); });
+$("platter").addEventListener("pointermove", (e) => {
+  if (!hold) return;
+  const a = at(e), t = performance.now(), d = ((a - hold.a + 540) % 360) - 180;
+  ang += d; vel = Math.max(-1400, Math.min(1400, d / Math.max(4, t - hold.t) * 1000)); hold = { a, t };
+});
+for (const n of ["pointerup", "pointercancel"]) $("platter").addEventListener(n, () => { hold = null; });
+requestAnimationFrame(function turn(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  if (!hold) { vel += (target - vel) * Math.min(1, dt * 1.6); ang += vel * dt; }
+  $("wheel").style.transform = `rotate(${ang}deg)`;
+  requestAnimationFrame(turn);
+});
+
+const SEGS = 16;
+$("meter").innerHTML = "<i></i>".repeat(SEGS);
+const log = (s) => { $("log").textContent += s + "\n"; $("log").scrollTop = 1e9; };
+const say = (s, cls = "") => { $("status").textContent = s; $("status").className = "status " + cls; };
+const bar = (p) => {
+  [...$("meter").children].forEach((el, i) => el.classList.toggle("on", (i + 0.5) / SEGS * 100 <= p));
+  target = !still && p > 0 && p < 100 ? 200 : REST;
+};
+
+const ERR = {
+  notfound: "No FM-1 found. Check the USB data cable, switch it on, close other apps that use it.",
+  model: "That is not an FM-1, or the package is for another device.",
+  stopped: "The FM-1 stopped answering. Nothing was written: press INSTALL again.",
+  lost: "The FM-1 was unplugged. Plug it back in and press INSTALL again: it finishes what it started.",
+  noloader: "The update loader did not show up. Replug the USB cable and press INSTALL again.",
+  noreturn: "Written, but the FM-1 did not come back. Switch it off and on.",
+  mismatch: "Written, but the FM-1 reports another firmware",
+  badreq: "The FM-1 asked for something outside the package. Reload the page.",
+};
+
+async function load(raw, label) {
+  try {
+    pkg = { ...readPackage(raw), label };
+    $("pkg").textContent = `${label}, ${(raw.length / 1024).toFixed(0)} KB, ${pkg.product}, checked`;
+    $("go").disabled = !navigator.requestMIDIAccess;
+    say("");
+    log(`package ${label}: ${pkg.product}, ${pkg.image.length} bytes, CRCs ok`);
+  } catch (e) {
+    pkg = null;
+    $("go").disabled = true;
+    $("pkg").textContent = label;
+    say(e.message, "err");
+  }
+}
+
+function step(k, a) {
+  if (k === "start") { say(`Found ${a}…`); bar(2); log(`device ${a}`); }
+  else if (k === "verify") { say("The FM-1 is checking the package…"); bar(2 + Math.min(8, a / 4)); }
+  else if (k === "loader") { say("Switching to update mode…"); bar(12); log("loader"); }
+  else if (k === "write") {
+    const p = pkg ? Math.min(99, Math.round((a * 512) / pkg.image.length * 100)) : 50;
+    say(`Installing… ${p}%. Leave the cable in.`); bar(12 + p * 0.85);
+  }
+  else if (k === "reboot") { say("Restarting…"); bar(98); log("reboot"); }
+  else if (k === "done") { say(`Done. The FM-1 runs ${a}. Hold EDIT and press REC for a beat, then PLAY to grab it.`, "ok"); bar(100); log(`done ${a}`); }
+}
+
+async function install(resume = false) {
+  if (!pkg || busy) return;
+  busy = true; $("go").disabled = true; $("file").disabled = true; bar(0);
+  try {
+    const midi = await navigator.requestMIDIAccess({ sysex: true });
+    const up = new Updater(midi, log);
+    say("Looking for the FM-1…");
+    const resumed = await up.resume(pkg.image, step, pkg.product, resume ? 20000 : 0);   // left in update mode?
+    if (!resumed) await up.install(pkg.image, pkg.product, step);
+  } catch (e) {
+    if (e.code === "reload") {                  // Chrome on Linux: the loader's input only shows on a new page
+      try { sessionStorage.setItem("tgv-resume", pkg.label); } catch (_) {}
+      say("Reloading to reach the update loader…");
+      setTimeout(() => location.reload(), 600);
+      return;
+    }
+    if (e.name === "SecurityError" || e.name === "NotAllowedError") say("MIDI access was refused. Allow it for this page and try again.", "err");
+    else say((ERR[e.code] || e.message) + (e.code === "mismatch" ? `: ${e.detail}` : ""), "err");
+    log(`error ${e.code || e.name}: ${e.message}`);
+    bar(0);
+  } finally {
+    busy = false;
+    $("go").disabled = !pkg; $("file").disabled = false;
+  }
+}
+
+$("go").addEventListener("click", () => install(false));
+$("file").addEventListener("change", async (ev) => {
+  const f = ev.target.files[0];
+  if (f) await load(new Uint8Array(await f.arrayBuffer()), f.name);
+});
+addEventListener("beforeunload", (e) => { if (busy) e.preventDefault(); });
+
+if (!navigator.requestMIDIAccess) $("nomidi").hidden = false;
+try {
+  const r = await fetch(FIRMWARE, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  await load(new Uint8Array(await r.arrayBuffer()), FIRMWARE.split("/").pop());
+  const v = /-(\d+\.\d+(?:\.\d+)?)\.fwsc$/.exec(FIRMWARE);
+  if (v) $("ver").textContent = v[1];
+} catch (e) {
+  $("pkg").textContent = `Could not load the firmware (${e.message}). Reload the page.`;
+}
+let back = null;
+try { back = sessionStorage.getItem("tgv-resume"); sessionStorage.removeItem("tgv-resume"); } catch (_) {}
+if (back && pkg) install(true);
+</script>
+</body>
+</html>

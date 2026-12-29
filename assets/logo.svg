@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- NU//METAL SKRATCHMASTER: a record cut by two slashes (GPL-3.0-only, like the rest of this tree) -->
+  <rect width="128" height="128" rx="26" fill="#0c1208"/>
+  <circle cx="64" cy="64" r="46" fill="#18240f"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#425c32" stroke-width="2"/>
+  <circle cx="64" cy="64" r="30" fill="none" stroke="#425c32" stroke-width="2"/>
+  <circle cx="64" cy="64" r="14" fill="#96ff00"/>
+  <circle cx="64" cy="64" r="3" fill="#0c1208"/>
+  <path d="M40 104 L70 24 L80 24 L50 104 Z" fill="#ff5a14"/>
+  <path d="M60 104 L90 24 L100 24 L70 104 Z" fill="#ff5a14"/>
+</svg>
